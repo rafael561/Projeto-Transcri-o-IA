@@ -1,0 +1,525 @@
+# Sistema de Transcrição e Análise Inteligente
+
+Sistema completo para transcrição automática e análise inteligente de reuniões usando tecnologias de IA avançadas. Transforma arquivos de áudio/vídeo em insights acionáveis através de análise automática e relatórios estruturados seguindo a metodologia FURPS.
+
+## 🚀 Características Principais
+
+### 📝 Transcrição Automática
+- **Multi-formato**: Suporte a MP3, WAV, M4A, MP4, AVI, MOV e outros
+- **Identificação de participantes**: Detecção automática de diferentes vozes
+- **Timestamps precisos**: Marcação temporal para navegação
+- **API Transkriptor**: Integração com serviço profissional de transcrição
+
+### 🧠 Análise Inteligente com IA
+- **DeepSeek AI**: Análise avançada usando IA de última geração
+- **Identificação de riscos**: Detecção automática de pontos críticos
+- **Oportunidades**: Identificação de melhorias e oportunidades
+- **Decisões**: Extração das principais decisões tomadas
+- **Análise de sentimentos**: Avaliação do clima da reunião
+
+### 📊 Relatórios FURPS
+- **Metodologia estruturada**: Framework FURPS (Funcionalidade, Usabilidade, Confiabilidade, Performance, Suportabilidade)
+- **Exportação**: PDF profissional e JSON para integração
+- **Compartilhamento**: Distribuição por email e links
+- **Templates**: Formatos padronizados para diferentes contextos
+
+### 🎯 Interface Moderna
+- **Next.js 14**: Framework React moderno e performático
+- **Tailwind CSS**: Design system responsivo e profissional
+- **TypeScript**: Tipagem estática para maior confiabilidade
+- **Componentes reutilizáveis**: Arquitetura escalável e mantível
+
+## 🏗️ Arquitetura do Sistema
+
+```
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Frontend      │    │     Backend      │    │   Banco de      │
+│   (Next.js)     │◄──►│  (Spring Boot)   │◄──►│   Dados         │
+│                 │    │                  │    │  (PostgreSQL)   │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                       │                       │
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│     Nginx       │    │   APIs Externas  │    │     Redis       │
+│  (Proxy/SSL)    │    │ Transkriptor/AI  │    │    (Cache)      │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+```
+
+### Tecnologias Utilizadas
+
+#### Backend
+- **Java 21** + **Spring Boot 3.2**
+- **Spring Data JPA** para persistência
+- **Spring Security** para autenticação
+- **PostgreSQL** como banco principal
+- **Redis** para cache e sessões
+- **Maven** para gerenciamento de dependências
+
+#### Frontend
+- **Next.js 14** com App Router
+- **TypeScript** para tipagem estática
+- **Tailwind CSS** para estilização
+- **Zustand** para gerenciamento de estado
+- **Axios** para comunicação com API
+- **React Hot Toast** para notificações
+
+#### Infraestrutura
+- **Docker** + **Docker Compose** para containerização
+- **Nginx** como reverse proxy
+- **SSL/TLS** para segurança
+- **Health checks** para monitoramento
+
+## 📋 Pré-requisitos
+
+### Desenvolvimento Local
+- **Node.js** 18+ e npm 9+
+- **Java** 21+
+- **Maven** 3.9+
+- **PostgreSQL** 15+
+- **Redis** 7+
+
+### Produção (Docker)
+- **Docker** 24+
+- **Docker Compose** 2.20+
+
+### APIs Externas
+- **Transkriptor API Key** ([obter aqui](https://transkriptor.com))
+- **DeepSeek API Key** ([obter aqui](https://deepseek.com))
+
+## 🚀 Instalação e Execução
+
+### 1. Clone o Repositório
+```bash
+git clone https://github.com/seu-usuario/transcricao-analise.git
+cd transcricao-analise
+```
+
+### 2. Configuração de Ambiente
+```bash
+# Copie o arquivo de exemplo
+cp .env.example .env
+
+# Configure suas chaves de API
+nano .env
+```
+
+**Variáveis obrigatórias:**
+```bash
+TRANSKRIPTOR_API_KEY=sua_chave_transkriptor
+DEEPSEEK_API_KEY=sua_chave_deepseek
+POSTGRES_PASSWORD=senha_segura_aqui
+REDIS_PASSWORD=senha_redis_aqui
+JWT_SECRET=seu_jwt_secret_muito_seguro
+```
+
+### 3. Execução com Docker (Recomendado)
+
+```bash
+# Suba todos os serviços
+docker-compose up -d
+
+# Verifique os logs
+docker-compose logs -f
+
+# Acesse a aplicação
+# Frontend: http://localhost:3000
+# Backend: http://localhost:8080
+# Documentação API: http://localhost:8080/swagger-ui.html
+```
+
+### 4. Desenvolvimento Local
+
+#### Backend
+```bash
+cd backend
+
+# Configure o banco local
+createdb transcricao_db
+
+# Instale dependências e execute
+mvn clean install
+mvn spring-boot:run
+```
+
+#### Frontend
+```bash
+cd frontend
+
+# Instale dependências
+npm install
+
+# Execute em modo desenvolvimento
+npm run dev
+```
+
+## 📚 Uso da Aplicação
+
+### 1. Upload de Arquivo
+1. Acesse `/upload`
+2. Preencha informações da reunião
+3. Faça upload do arquivo de áudio/vídeo
+4. Aguarde o processamento
+
+### 2. Visualizar Transcrição
+1. Acesse `/transcricao` ou `/transcricao/{id}`
+2. Visualize o texto transcrito
+3. Navegue pelos timestamps
+4. Identifique participantes
+
+### 3. Análise Inteligente
+1. Acesse `/analise/{id}`
+2. Inicie análise com IA
+3. Visualize riscos identificados
+4. Examine oportunidades e decisões
+
+### 4. Relatório FURPS
+1. Acesse `/relatorio/{id}`
+2. Gere relatório estruturado
+3. Exporte em PDF ou JSON
+4. Compartilhe com stakeholders
+
+## 🔧 Configuração Avançada
+
+### Variáveis de Ambiente
+
+#### Backend (Spring Boot)
+```properties
+# Banco de dados
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/transcricao_db
+SPRING_DATASOURCE_USERNAME=transcricao_user
+SPRING_DATASOURCE_PASSWORD=sua_senha
+
+# APIs externas
+TRANSKRIPTOR_API_KEY=sua_chave
+TRANSKRIPTOR_API_URL=https://api.transkriptor.com
+DEEPSEEK_API_KEY=sua_chave
+DEEPSEEK_API_URL=https://api.deepseek.com
+
+# Upload
+MAX_FILE_SIZE=100MB
+UPLOAD_DIR=/app/uploads
+
+# Cache
+SPRING_REDIS_HOST=localhost
+SPRING_REDIS_PORT=6379
+SPRING_REDIS_PASSWORD=sua_senha_redis
+```
+
+#### Frontend (Next.js)
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8080
+NEXT_PUBLIC_MAX_FILE_SIZE=104857600
+NEXT_PUBLIC_ALLOWED_FILE_TYPES=audio/*,video/*
+```
+
+### Nginx Configuration
+```nginx
+# nginx/nginx.conf
+upstream backend {
+    server backend:8080;
+}
+
+upstream frontend {
+    server frontend:3000;
+}
+
+server {
+    listen 80;
+    
+    # Frontend
+    location / {
+        proxy_pass http://frontend;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+    
+    # Backend API
+    location /api/ {
+        proxy_pass http://backend/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        client_max_body_size 100M;
+    }
+}
+```
+
+## 📊 Monitoramento e Logs
+
+### Health Checks
+```bash
+# Verificar saúde dos serviços
+curl http://localhost:8080/actuator/health
+curl http://localhost:3000/api/health
+```
+
+### Logs
+```bash
+# Logs do backend
+docker-compose logs backend
+
+# Logs do frontend
+docker-compose logs frontend
+
+# Logs em tempo real
+docker-compose logs -f
+```
+
+### Métricas
+- **Endpoint**: `http://localhost:8080/actuator/metrics`
+- **Prometheus**: Configuração disponível
+- **Grafana**: Dashboards customizados
+
+## 🔒 Segurança
+
+### Autenticação
+- JWT tokens para sessões
+- Refresh tokens automáticos
+- Logout seguro
+
+### Autorização
+- Role-based access control
+- Proteção de rotas sensíveis
+- Validação de uploads
+
+### Proteções
+- Rate limiting
+- CORS configurado
+- Headers de segurança
+- Validação de input
+- Upload sanitization
+
+## 🧪 Testes
+
+### Backend
+```bash
+cd backend
+mvn test
+mvn verify
+```
+
+### Frontend
+```bash
+cd frontend
+npm test
+npm run test:coverage
+```
+
+### Testes de Integração
+```bash
+# Com Docker
+docker-compose -f docker-compose.test.yml up --abort-on-container-exit
+```
+
+## 📈 Performance
+
+### Otimizações Implementadas
+- **Cache Redis** para transcrições
+- **Lazy loading** de componentes
+- **Compressão Gzip** no Nginx
+- **Database indexing** otimizado
+- **File streaming** para uploads grandes
+
+### Métricas Típicas
+- **Upload**: ~1-2MB/s
+- **Transcrição**: ~5-10min para 1h de áudio
+- **Análise IA**: ~30s-2min
+- **Geração PDF**: ~5-15s
+
+## 🔄 CI/CD
+
+### GitHub Actions
+```yaml
+# .github/workflows/ci.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Backend
+        run: |
+          cd backend
+          mvn test
+      - name: Test Frontend
+        run: |
+          cd frontend
+          npm test
+  
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy to Production
+        run: |
+          docker-compose -f docker-compose.prod.yml up -d
+```
+
+## 📁 Estrutura do Projeto
+
+```
+transcricao-analise/
+├── backend/                 # Spring Boot API
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/enterprise/
+│   │   │   │       ├── config/
+│   │   │   │       ├── controller/
+│   │   │   │       ├── dto/
+│   │   │   │       ├── entity/
+│   │   │   │       ├── repository/
+│   │   │   │       ├── service/
+│   │   │   │       └── utils/
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   └── Dockerfile
+├── frontend/                # Next.js Application
+│   ├── src/
+│   │   ├── app/            # App Router pages
+│   │   ├── components/     # React components
+│   │   ├── hooks/          # Custom hooks
+│   │   ├── lib/            # Utilities
+│   │   ├── store/          # Zustand stores
+│   │   ├── types/          # TypeScript types
+│   │   └── utils/          # Helper functions
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+├── nginx/                  # Reverse proxy config
+├── docs/                   # Documentation
+├── docker-compose.yml      # Development setup
+├── docker-compose.prod.yml # Production setup
+├── .env.example           # Environment template
+└── README.md              # This file
+```
+
+## 🐛 Troubleshooting
+
+### Problemas Comuns
+
+#### Upload falha
+```bash
+# Verificar logs
+docker-compose logs backend | grep ERROR
+
+# Verificar permissões
+ls -la uploads/
+
+# Verificar espaço em disco
+df -h
+```
+
+#### Transcrição não inicia
+```bash
+# Verificar API key
+curl -H "Authorization: Bearer $TRANSKRIPTOR_API_KEY" \
+     https://api.transkriptor.com/v1/status
+
+# Verificar logs do serviço
+docker-compose logs backend | grep "TranscricaoService"
+```
+
+#### Análise IA falha
+```bash
+# Verificar conexão DeepSeek
+curl -H "Authorization: Bearer $DEEPSEEK_API_KEY" \
+     https://api.deepseek.com/v1/models
+
+# Verificar rate limits
+docker-compose logs backend | grep "DeepSeek"
+```
+
+### Reset Completo
+```bash
+# Parar todos os serviços
+docker-compose down -v
+
+# Limpar volumes
+docker volume prune
+
+# Reconstruir e subir
+docker-compose up --build -d
+```
+
+## 🤝 Contribuição
+
+### Como Contribuir
+1. Fork o projeto
+2. Crie uma branch para feature (`git checkout -b feature/nova-funcionalidade`)
+3. Commit suas mudanças (`git commit -am 'Adiciona nova funcionalidade'`)
+4. Push para a branch (`git push origin feature/nova-funcionalidade`)
+5. Abra um Pull Request
+
+### Padrões de Código
+- **Backend**: Google Java Style Guide
+- **Frontend**: Prettier + ESLint
+- **Commits**: Conventional Commits
+- **Testes**: Cobertura mínima de 80%
+
+### Reportar Bugs
+Use o template de issue no GitHub com:
+- Descrição detalhada
+- Passos para reproduzir
+- Logs relevantes
+- Ambiente (SO, Docker version, etc.)
+
+## 📄 Licença
+
+Este projeto está licenciado sob a MIT License - veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## 👥 Equipe
+
+- **Desenvolvedor Principal**: [Seu Nome]
+- **Arquiteto de Software**: [Nome]
+- **DevOps Engineer**: [Nome]
+
+## 📞 Suporte
+
+- **Email**: suporte@empresa.com
+- **Slack**: #transcricao-analise
+- **Documentação**: [docs.empresa.com](https://docs.empresa.com)
+- **Status**: [status.empresa.com](https://status.empresa.com)
+
+## 🚀 Roadmap
+
+### v1.1 (Q1 2024)
+- [ ] Suporte a mais idiomas
+- [ ] API pública com rate limiting
+- [ ] Dashboard de analytics
+- [ ] Integração com Slack/Teams
+
+### v1.2 (Q2 2024)
+- [ ] Transcrição em tempo real
+- [ ] Análise de múltiplas reuniões
+- [ ] Machine Learning próprio
+- [ ] Mobile app (React Native)
+
+### v2.0 (Q3 2024)
+- [ ] Microserviços
+- [ ] Kubernetes deployment
+- [ ] Multi-tenancy
+- [ ] Enterprise SSO
+
+***
+
+⭐ **Se este projeto foi útil, considere dar uma estrela no GitHub!**
+
+```bash
+# Quick start
+git clone https://github.com/seu-usuario/transcricao-analise.git
+cd transcricao-analise
+cp .env.example .env
+# Configure suas API keys no .env
+docker-compose up -d
+# Acesse http://localhost:3000
+```

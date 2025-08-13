@@ -1,0 +1,513 @@
+# ================================
+# Global .gitignore for Full Stack Project
+# ================================
+
+# ================================
+# OS Generated Files
+# ================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ================================
+# IDEs and Editors
+# ================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Eclipse
+.project
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.externalToolBuilders/
+*.launch
+.pydevproject
+.cproject
+.autotools
+.factorypath
+.buildpath
+.target
+.tern-project
+.texlipse
+.springBeans
+.recommenders/
+.apt_generated/
+.apt_generated_test/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Sublime Text
+*.tmlanguage.cache
+*.tmPreferences.cache
+*.stTheme.cache
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*~
+*.swp
+*.swo
+Session.vim
+.netrwhist
+*~
+tags
+
+# ================================
+# Backend (Java/Spring Boot)
+# ================================
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+.gradle
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Spring Boot
+spring.log
+*.log
+application-*.yml
+!application.yml
+!application-example.yml
+!application-dev.yml
+!application-prod.yml
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# JUnit
+junit/
+TEST-*.xml
+
+# Hibernate
+hibernate.cfg.xml
+
+# H2 Database
+*.db
+*.h2.db
+
+# ================================
+# Frontend (Node.js/Next.js)
+# ================================
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Next.js
+.next/
+next-env.d.ts
+out/
+dist/
+build/
+
+# Nuxt.js
+.nuxt
+.output
+
+# Vite
+dist-ssr
+*.local
+
+# Rollup
+.rollup.cache
+
+# Storybook
+.storybook-out
+storybook-static
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn
+.yarn-integrity
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Parcel
+.cache
+.parcel-cache
+
+# Vuepress
+.vuepress/dist
+
+# Docusaurus
+.docusaurus
+
+# Serverless
+.serverless/
+
+# DynamoDB Local
+.dynamodb/
+
+# TernJS
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# PWA
+sw.js
+sw.js.map
+workbox-*.js
+workbox-*.js.map
+
+# ================================
+# Environment and Configuration
+# ================================
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+
+# Configuration files with sensitive data
+config/local.json
+config/production.json
+src/main/resources/application-local.yml
+src/main/resources/application-prod.yml
+
+# API Keys and Secrets
+*.pem
+*.key
+secrets.yml
+secrets.json
+
+# ================================
+# Database
+# ================================
+# PostgreSQL
+*.sql
+*.backup
+*.dump
+
+# H2
+*.h2.db
+*.trace.db
+
+# SQLite
+*.sqlite
+*.sqlite3
+*.db
+
+# Database migrations (keep structure, ignore data)
+**/migrations/*.sql
+!**/migrations/V*.sql
+
+# ================================
+# Docker & Deployment
+# ================================
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+docker-compose.local.yml
+.dockerignore.local
+
+# Kubernetes
+k8s-local/
+helm/values-local.yaml
+
+# ================================
+# Logs and Monitoring
+# ================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+.nyc_output
+
+# Test reports
+test-results/
+junit.xml
+TEST-*.xml
+
+# Sentry
+.sentryclirc
+
+# ================================
+# Build and Distribution
+# ================================
+# Build directories
+build/
+dist/
+out/
+target/
+lib-cov/
+
+# Compiled binary addons
+build/Release
+
+# Dependency directories
+jspm_packages/
+
+# Build artifacts
+*.tgz
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Generated files
+generated/
+auto-generated/
+
+# ================================
+# Uploads and User Content
+# ================================
+# Uploaded files
+uploads/
+files/
+media/
+static/uploads/
+public/uploads/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# User generated content (keep structure folders)
+user-content/
+!user-content/.gitkeep
+
+# ================================
+# Cache and Temporary
+# ================================
+# Cache directories
+.cache/
+.npm/
+.eslintcache
+.stylelintcache
+
+# Temporary folders
+tmp/
+temp/
+
+# ================================
+# Documentation (Generated)
+# ================================
+# Generated documentation
+docs/generated/
+apidocs/
+javadoc/
+
+# Sphinx documentation
+docs/_build/
+
+# ================================
+# Testing
+# ================================
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Jest
+coverage/
+.jest/
+
+# ================================
+# Misc
+# ================================
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Archive files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Patch files
+*.patch
+*.diff
+
+# Lock files (keep package-lock.json but ignore others)
+yarn.lock
+pnpm-lock.yaml
+
+# ================================
+# Custom Project Specific
+# ================================
+# Audio files (too large for git)
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.wmv
+*.flv
+
+# Large data files
+*.csv
+*.json
+!package.json
+!tsconfig.json
+!jest.config.json
+
+# Transcription cache
+transcription-cache/
+
+# Analysis results
+analysis-results/
+
+# Generated reports
+reports/generated/
+
+# Backups
+backups/
+*.sql.gz
+
+# SSL certificates
+*.crt
+*.csr
+*.pem
+*.key
+ssl/
+certs/
+
+# ================================
+# Development Only
+# ================================
+# Local development
+.local/
+dev-data/
+test-data/
+sample-data/
+
+# Development databases
+dev.db
+test.db
+local.db
+
+# Development configs
+config.local.js
+webpack.config.local.js
+
+# Hot reload
+.hot-update.*
+
+# ================================
+# END OF .gitignore
+# ================================

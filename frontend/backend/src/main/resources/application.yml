@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: transcricao-analise-backend
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/transcricao_dev
+    username: transcricao_user
+    password: transcricao_pass
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+
+logging:
+  level:
+    com.enterprise.trabscricao: DEBUG
+    org.springframework.web: INFO

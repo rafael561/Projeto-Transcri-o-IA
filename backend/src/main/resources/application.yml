@@ -1,0 +1,110 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+spring:
+  application:
+    name: transcricao-reunioes
+    
+  datasource:
+    url: jdbc:postgresql://localhost:5432/transcricao_reunioes
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# Configurações das APIs externas
+external-apis:
+  transkriptor:
+    base-url: https://api.transkriptor.com
+    api-key: 64755ea80b8ab978ec5729b39de142744a3a545f40dbe7e4ece41c70b03c78ff24fa330daf0d9c997ff3c4f2317575cdc432b50a95721de9b11c0637a281280d
+    timeout: 300000 # 5 minutos em millisegundos
+    
+  deepseek:
+    base-url: https://api.deepseek.com
+    api-key: sk-710808fd972d4ecaa19a0decfb672bd1
+    model: deepseek-chat
+    timeout: 60000 # 1 minuto em millisegundos
+
+# Configurações de arquivo
+file:
+  upload:
+    directory: ./uploads/
+    allowed-types: 
+      - audio/mp3
+      - audio/wav
+      - audio/m4a
+      - audio/ogg
+      - video/mp4
+      - video/avi
+      - video/mov
+    max-size: 104857600 # 100MB
+
+# Configurações de relatório
+reports:
+  pdf:
+    output-directory: ./reports/pdf/
+    template-directory: ./templates/
+  json:
+    output-directory: ./reports/json/
+
+# Configurações de logging
+logging:
+  level:
+    com.enterprise.transcricao: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  file:
+    name: logs/transcricao-app.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Configurações do Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+# CORS Configuration
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:3001
+  allowed-methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - OPTIONS
+  allowed-headers:
+    - "*"
+  allow-credentials: true
+
+# Configurações de processamento
+processing:
+  max-concurrent-transcriptions: 5
+  transcription-timeout: 600000 # 10 minutos
+  analysis-timeout: 300000 # 5 minutos
